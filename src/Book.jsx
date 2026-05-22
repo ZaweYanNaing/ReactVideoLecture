@@ -5,6 +5,7 @@ export default function Book({title,author}) {
     <div>
         <h2>{title}</h2>
         <p>author:{author}</p>
+        <p>price:{price}</p>
     </div>
     
   )

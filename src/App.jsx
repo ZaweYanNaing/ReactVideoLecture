@@ -9,8 +9,8 @@ function App() {
   return (
     <>
     <div className='con'>
-       <Book title="DO it Now" author="Zawe Yan Naing"/>
-       <Book title="DIY Project" author="Smith"/>
+       <Book title="DO it Now" author="Zawe Yan Naing" price="1000"/>
+       <Book title="DIY Project" author="Smith" price="3000"/>
     </div>
      
   
