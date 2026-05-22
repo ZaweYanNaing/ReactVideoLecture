@@ -11,6 +11,7 @@ function App() {
     <div className='con'>
        <Book title="DO it Now" author="Zawe Yan Naing" price="1000"/>
        <Book title="DIY Project" author="Smith" price="3000"/>
+       <Book title="HI" price="Zaw" />
     </div>
      
   
