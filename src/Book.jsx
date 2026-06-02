@@ -18,4 +18,4 @@ Book.propTypes = {
   price: PropTypes.number
 };
 
-export default Book;
+export default Book;        
