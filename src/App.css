@@ -1,4 +1,89 @@
-.con{
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.start-screen img,
+.topping img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.start-screen h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.start-screen h1,
+.topping .title {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 1.5rem;
+}
+
+.btncontainer {
+  margin-top: 1.5rem;
+}
+
+.btn,
+.choosebtn {
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.btn:hover,
+.choosebtn:hover {
+  background: #f0f0f0;
+}
+
+.topping {
   display: flex;
-  justify-content: space-around;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btngroup {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.choosebtn {
+  min-width: 5rem;
+}
+
+/* Voucher — matches lecture receipt */
+.voucher {
+  font-family: 'Times New Roman', Times, serif;
+  text-align: center;
+}
+
+.voucher-title {
+  margin: 0 0 2rem;
+  font-size: 1.75rem;
+  font-weight: bold;
+}
+
+.voucher .item {
+  display: flex;
+  justify-content: space-between;
+  max-width: 280px;
+  margin: 0 auto 0.35rem;
+  text-align: left;
+}
+
+.voucher .item p {
+  margin: 0;
+}
+
+.voucher-total {
+  margin: 2.5rem 0 0;
+  font-size: 1.35rem;
+  font-weight: bold;
 }

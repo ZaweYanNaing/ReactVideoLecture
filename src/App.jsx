@@ -1,63 +1,71 @@
-
-import React, { useRef, useState } from 'react'
+import { useState } from 'react'
 import './App.css'
-import Item from './Item';
+import { toppings } from './assets/data'
+import Topping from './Topping'
+import Voucher from './voucher'
 
+const App = () => {
+  const [start, setStart] = useState(true)
+  const [total, setTotal] = useState(4000)
+  const [index, setIndex] = useState(0)
+  const [topping, setTopping] = useState(toppings[0])
+  const [loc, setLoc] = useState('/topping/' + toppings[0].imgname)
+  const [chooseList, setChooseList] = useState([])
 
-
-function App() {
-  const [items,setItems]=useState([]);
-  const refName=useRef(null);
-  const refUnit=useRef(null);
-  const refPrice=useRef(null);
-  
-  let setItem=()=>
-  {
-    let id=items.length+1;
-    let name=refName.current.value;
-    let unit=refUnit.current.value;
-    let price=refUnit.current.value;
-    setItems([...items,{id,name,unit,price}]);
+  const next = () => {
+    setStart(false)
   }
 
+  const yes = () => {
+    incIndex(true)
+  }
+
+  const no = () => {
+    incIndex(false)
+  }
+
+  const incIndex = (selected) => {
+    if (selected) {
+      setChooseList((prev) => [...prev, topping])
+      setTotal((prev) => prev + topping.price)
+    }
+
+    const nextIndex = index + 1
+    setIndex(nextIndex)
+
+    if (nextIndex < toppings.length) {
+      setTopping(toppings[nextIndex])
+      setLoc('/topping/' + toppings[nextIndex].imgname)
+    }
+  }
+
+  const voucherList = [{ name: 'Ice Cream', price: 4000 }, ...chooseList]
+
   return (
-    <>
-    <div className='con'>
-        <div class="label">
-          <label for="Name">Item Name</label>
-          <input type="text" id='Name' ref={refName}/>
+    <div className="container">
+      {start ? (
+        <div className="start-screen">
+          <img src="/topping/ice cream.jpg" alt="icecream" />
+          <h3>Start Choosing Toppings</h3>
+          <h1>Price : {total} Kyats</h1>
+          <div className="btncontainer">
+            <button type="button" className="btn" onClick={next}>
+              Continue
+            </button>
+          </div>
         </div>
-
-         <div class="label">
-          <label for="Unit">Unit</label>
-          <input type="number" id='Unit' ref={refUnit}/>
-        </div>
-
-         <div class="label">
-          <label for="Price">Price</label>
-          <input type="number" id='Price' ref={refPrice}/>
-        </div>
-
-        <button onClick={setItem}>Insert</button>
+      ) : index < toppings.length ? (
+        <Topping
+          name={topping.name}
+          price={topping.price}
+          iloc={loc}
+          yes={yes}
+          no={no}
+        />
+      ) : (
+        <Voucher list={voucherList} total={total} />
+      )}
     </div>
-    <div>
-      <h2>You Have {items.length} items</h2>
-    </div>
-
-    <div>
-      {
-        items.map(
-          (value,index)=>
-          (
-            <Item id={value.id} name={value.name} unit={value.unit} price={value.price} key={value.id}/>
-          )
-        )
-      }
-    </div>
-    
-  
-    
-    </>
   )
 }
 
