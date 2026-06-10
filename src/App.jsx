@@ -1,45 +1,22 @@
-import React, { createContext, useMemo, useRef, useState } from 'react'
-import Counter from './Counter'
-import Child1 from './Child1';
-import Child2 from './Child2';
+import React, { useCallback, useState } from 'react'
+import Child from './Child';
 
-export const myContext=createContext();
-const App = () => {
+export default function App() {
+  const [title,setTitle]=useState("Hello");
+  const [num,setNum]=useState(3);
+  console.log("Parent ...");
 
-
-  const [name,setName]=useState("Zawe");
-  const [n,setN]=useState(24);
-
-  let nameRef=useRef();
-
-  let calculate=useMemo(()=>
+  let calculate=useCallback(()=>
   {
-    console.log("Hi");
-    let total=0;
-    for (let i=1;i<1000000;i++)
-    {
-      total+=i;
-    }
-    return total;
-
-  },[n]);
- 
-  
+    console.log("Calculate ...")
+    return num;
+  },[])
   return (
     <div>
-      <h5>Name: {name}</h5>
-      <h6>Total: {calculate}</h6>
-      
-      <div>
-        <input type="text" ref={nameRef}/>
-        <button onClick={()=>setName(nameRef.current.value)}>Change Name</button>
-        <button onClick={()=>setN(n+1)}>Change Value</button>
-
-      </div>
-   
-     
+      <Child title={title} setTitle={setTitle} calculate={calculate}/>
+      <button onClick={()=>setNum(num+1)}>Change Num</button>
+      <input type="text" onChange={(e)=>setTitle(e.target.value)}/>
+      {calculate()}
     </div>
   )
 }
-
-export default App
