@@ -1,22 +1,57 @@
-import React, { useCallback, useState } from 'react'
-import Child from './Child';
+import React, { useReducer, useState } from 'react'
+
+const initialState=[];
+
+  let reducer=(state,action)=>
+  {
+    switch(action.type)
+    {
+      case 'add': return [...state,{id:state.length+1,timeToDo:Date.now(),title:action.title,isCompleted:false}];
+      case 'remove': return state.map(todo=>todo.id==action.id?{...todo,isCompleted:true}:todo);
+      default : return state
+    }
+
+  }
 
 export default function App() {
-  const [title,setTitle]=useState("Hello");
-  const [num,setNum]=useState(3);
-  console.log("Parent ...");
 
-  let calculate=useCallback(()=>
+  const [todos,dispatch]= useReducer(reducer,initialState);
+  const [title,setTitle]= useState('');
+
+  let AddTitle=()=>
   {
-    console.log("Calculate ...")
-    return num;
-  },[])
+    if (title.length!=0)
+    {
+      dispatch({type:'add',title});
+      setTitle('');
+
+    }
+  }
+  
   return (
+   
     <div>
-      <Child title={title} setTitle={setTitle} calculate={calculate}/>
-      <button onClick={()=>setNum(num+1)}>Change Num</button>
-      <input type="text" onChange={(e)=>setTitle(e.target.value)}/>
-      {calculate()}
+      <div>
+        <input type="text" value={title} onChange={(e)=>setTitle(e.target.value)}/>
+        <button onClick={()=>AddTitle()}>Add Task</button>
+      </div>
+      <ul>
+        {
+          todos.map(
+            (todo)=>
+              {
+                return (
+                <div key={todo.id}>
+                    <li key={todo.id} style={{textDecoration:todo.isCompleted? 'line-through':'none'}}>{todo.title}</li>
+                    <button onClick={()=>dispatch({type:'remove',id:todo.id})}>Remove</button>
+                </div>
+                
+
+                )
+              }
+          )
+        }
+      </ul>
     </div>
   )
 }
