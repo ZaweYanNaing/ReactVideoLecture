@@ -144,3 +144,11 @@
   font-size: 0.9rem;
   margin: 0.5rem 0 0;
 }
+
+.profile-info p {
+  margin: 0.5rem 0;
+}
+
+.profile-info .btn {
+  margin-top: 1rem;
+}
