@@ -2,31 +2,45 @@ import React, { useEffect, useLayoutEffect, useState } from 'react';
 
 
 function App() {
-  const [color, setColor] = useState('');
 
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    console.log("UseEffect");
-    const timer = setTimeout(() => {
-      setColor('yellow');
-    }, 2000);
+    
+    const fetchUserData = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch('https://jsonplaceholder.typicode.com/users/1');
+        
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        setUser(data); 
+      } catch (err) {
+        setError(err.message); 
+      } finally {
+        setLoading(false); 
+      }
+    };
 
-    return () => clearTimeout(timer); // Clean up the timer
-  }, []);
-
-  useLayoutEffect(() => {
-    setColor('black');
-    console.log("useLayoutEffect");
-  }, []);
+    fetchUserData();
+  }, []); 
 
 
+  if (loading) return <p>Loading user data...</p>;
+  if (error) return <p>Error: {error}</p>;
 
   return (
     <div>
       
-      <p style={{ backgroundColor: color, color: 'white', padding: '10px' }}>
-        Hello
-      </p>
+      <h2>{user.name}</h2>
+      <p><strong>Email:</strong> {user.email}</p>
+      <p><strong>Company:</strong> {user.company.name}</p>
     </div>
   );
 }
