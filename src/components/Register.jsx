@@ -1,49 +1,36 @@
 import { useState } from 'react'
+import axios from 'axios'
 
 function Register() {
-  const [form, setForm] = useState({
+  const [formData, setFormData] = useState({
     username: '',
     email: '',
     password: '',
     conPassword: '',
   })
-  const [message, setMessage] = useState('')
+  const [msg, setMsg] = useState('')
   const [isSuccess, setIsSuccess] = useState(false)
-  const [loading, setLoading] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
-    setForm((prev) => ({ ...prev, [name]: value }))
-    setMessage('')
+    setFormData((prev) => ({ ...prev, [name]: value }))
+    setMsg('')
     setIsSuccess(false)
   }
 
-  const handleSubmit = async (e) => {
+  let handleSubmit = async (e) => {
     e.preventDefault()
-    setLoading(true)
-    setMessage('')
-    setIsSuccess(false)
-
     try {
-      const response = await fetch('/api/register.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-
-      const data = await response.json()
-
-      if (data.success) {
+      let res = await axios.post('http://localhost/api/register.php', formData)
+      if (res.data.success) {
         setIsSuccess(true)
-        setMessage(data.message)
-        setForm({ username: '', email: '', password: '', conPassword: '' })
+        setMsg(res.data.message)
+        setFormData({ username: '', email: '', password: '', conPassword: '' })
       } else {
-        setMessage(data.message)
+        setMsg(res.data.message)
       }
-    } catch {
-      setMessage('Unable to connect to server. Make sure Docker is running.')
-    } finally {
-      setLoading(false)
+    } catch (err) {
+      setMsg('server error!')
     }
   }
 
@@ -51,7 +38,7 @@ function Register() {
     <div className="page-content">
       <h2>Register</h2>
 
-      {isSuccess && <p className="success-message">{message}</p>}
+      {isSuccess && <p className="success-message">{msg}</p>}
 
       {!isSuccess && (
         <form className="register-form" onSubmit={handleSubmit}>
@@ -61,7 +48,7 @@ function Register() {
               type="text"
               id="username"
               name="username"
-              value={form.username}
+              value={formData.username}
               onChange={handleChange}
               required
             />
@@ -73,7 +60,7 @@ function Register() {
               type="email"
               id="email"
               name="email"
-              value={form.email}
+              value={formData.email}
               onChange={handleChange}
               required
             />
@@ -85,7 +72,7 @@ function Register() {
               type="password"
               id="password"
               name="password"
-              value={form.password}
+              value={formData.password}
               onChange={handleChange}
               required
             />
@@ -97,17 +84,15 @@ function Register() {
               type="password"
               id="conPassword"
               name="conPassword"
-              value={form.conPassword}
+              value={formData.conPassword}
               onChange={handleChange}
               required
             />
           </div>
 
-          {message && <p className="error-message">{message}</p>}
+          {msg && <p className="error-message">{msg}</p>}
 
-          <button type="submit" className="btn" disabled={loading}>
-            {loading ? 'Registering...' : 'Register'}
-          </button>
+          <button type="submit" className="btn">Register</button>
         </form>
       )}
     </div>
