@@ -87,3 +87,59 @@
   font-size: 1.35rem;
   font-weight: bold;
 }
+
+.register-form {
+  text-align: left;
+}
+
+.register-form h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #333;
+}
+
+.register-form .btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.register-form .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-message {
+  color: #2e7d32;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.error-message {
+  color: #c62828;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
